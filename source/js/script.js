@@ -4,4 +4,5 @@ Promise.all([d3.csv("data/dataset_final.csv"), d3.dsv(";", "data/arrondissements
     creationParis(arrondissements, projets);
     afficherChiffres(projets);
     afficherTreemap(projets);
+    afficherAvancement(projets);
 });;

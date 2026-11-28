@@ -100,7 +100,9 @@ function creationParis(arrondissements, projets){
                 .tickFormat(d3.format("d"))
         );
 
+    
 
+    
     //mettre l'arrondissement qu'on survol au premier plan    
     formes.on("mousemove", function () {
         const zone = d3.select(this);
@@ -111,59 +113,53 @@ function creationParis(arrondissements, projets){
             svgCarte.selectAll(".numero-arrondissement").raise();
         }
     });
-    
-    function mettreAJourTreemap() {
-        const projetsAffiches = arrondissementChoisi === null
-            ? projets
-            : projets.filter(operation => operation.arrondissement === arrondissementChoisi);
+        
 
-        afficherTreemap(projetsAffiches);
+    
+    const filtreThematique = d3.select("#filtre-thematique");
+
+    function mettreAJourGraphiques() {
+        const themeChoisi = filtreThematique.node()?.value ?? "Toutes";
+
+        const operationsFiltrees = projets.filter(operation => {
+            const arrondissementCorrespond = arrondissementChoisi === null ||
+                operation.arrondissement === arrondissementChoisi;
+
+            const themeCorrespond = themeChoisi === "Toutes" ||
+                operation.thematique === themeChoisi;
+
+            return arrondissementCorrespond && themeCorrespond;
+        });
+
+        afficherTreemap(operationsFiltrees);
+        afficherAvancement(operationsFiltrees);
     }
-    //gestion du cliquage d'un arrondissement
+
+    filtreThematique.on("change", mettreAJourGraphiques);
+
     formes.on("click", (event, d) => {
         event.stopPropagation();
 
-        const Cliquer = d3.select(event.currentTarget);
-        const resteCliquer = Cliquer.classed("choisi"); //attribution class css: "choisi"
-        
-        //avant choix arrondiss, en s'arrure que tout autre arrondi sois pas colorié via css
-         formes.classed("choisi", false);
+        const zone = d3.select(event.currentTarget);
+        const dejaChoisi = zone.classed("choisi");
 
-         if(resteCliquer){
-            arrondissementChoisi = null; //le second clic, annule sélection
-         }
-         else{
-            Cliquer.classed("choisi", true).raise();
-            arrondissementChoisi = d.properties.code; //code arrondissement
-         }
-         svgCarte.selectAll(".numero-arrondissement").raise();
+        formes.classed("choisi", false);
+        arrondissementChoisi = dejaChoisi ? null : d.properties.code;
 
-         console.log("choisi :", arrondissementChoisi);
-         
-         //arrondissement choisi
-         const projetsAffiches = arrondissementChoisi === null
-            ? projets
-            : projets.filter(operation => operation.arrondissement === arrondissementChoisi);
-
-        afficherTreemap(projetsAffiches);
-        function mettreAJourTreemap() {
-            const projetsAffiches = arrondissementChoisi === null
-                ? projets
-                : projets.filter(operation => operation.arrondissement === arrondissementChoisi);
-
-            afficherTreemap(projetsAffiches);
+        if (!dejaChoisi) {
+            zone.classed("choisi", true).raise();
         }
+
+        svgCarte.selectAll(".numero-arrondissement").raise();
+        mettreAJourGraphiques();
     });
-       
-        //ici ça permet que si on clique en dehors de notre vue, on peut tout de même
-        // déselectionner le choix d'un arrondissement
-       
-        
-    d3.select("body").on("click.deselectionCarte", () => {
+
+    d3.select("body").on("click.deselectionCarte", (event) => {
+        if (event.target.closest(".barre-filtres")) return;
         if (arrondissementChoisi === null) return;
 
         formes.classed("choisi", false);
         arrondissementChoisi = null;
-        afficherTreemap(projets);
+        mettreAJourGraphiques();
     });
 }

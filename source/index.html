@@ -26,7 +26,7 @@
             <div id="carte"></div>
         </div>
 
-        <!-- DÉBUT MAQUETTE (à effacer en entier) -->
+        <!-- Filtres et graphiques -->
         <section id="maquette">
             <style>
                 #page { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
@@ -43,7 +43,7 @@
                 <label>Du <input type="date" value="2015-01-01"></label>
                 <label>au <input type="date" value="2027-04-30"></label>
                 <label>Thématique
-                    <select>
+                    <select id="filtre-thematique">
                         <option>Toutes</option>
                         <option>Cadre de vie</option>
                         <option>Éducation et jeunesse</option>
@@ -67,14 +67,8 @@
             </div>
 
             <div class="bloc">
-                <h2>Opérations par avancement (maquette)</h2>
-                <div class="barre" style="width: 3.8%">Non démarré · 152</div>
-                <div class="barre" style="width: 15.4%">Études · 610</div>
-                <div class="barre" style="width: 3.4%">Procédures · 133</div>
-                <div class="barre" style="width: 6.4%">Travaux · 254</div>
-                <div class="barre" style="width: 3.6%">Livraison · 143</div>
-                <div class="barre" style="width: 100%">Terminé · 3 952</div>
-                <div class="barre" style="width: 6.7%">Abandonné · 266</div>
+                <h2>Opérations par avancement</h2>
+                <div id="avancement"></div>
             </div>
 
             <div class="bloc">
@@ -86,7 +80,7 @@
                 <div class="barre" style="width: 49.4%">Affaires culturelles · 77</div>
             </div>
         </section>
-        <!-- FIN MAQUETTE -->
+        <!-- FIN des graphiques -->
 
     </div>
 
