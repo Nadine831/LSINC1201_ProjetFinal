@@ -112,6 +112,13 @@ function creationParis(arrondissements, projets){
         }
     });
     
+    function mettreAJourTreemap() {
+        const projetsAffiches = arrondissementChoisi === null
+            ? projets
+            : projets.filter(operation => operation.arrondissement === arrondissementChoisi);
+
+        afficherTreemap(projetsAffiches);
+    }
     //gestion du cliquage d'un arrondissement
     formes.on("click", (event, d) => {
         event.stopPropagation();
@@ -132,14 +139,31 @@ function creationParis(arrondissements, projets){
          svgCarte.selectAll(".numero-arrondissement").raise();
 
          console.log("choisi :", arrondissementChoisi);
+         
+         //arrondissement choisi
+         const projetsAffiches = arrondissementChoisi === null
+            ? projets
+            : projets.filter(operation => operation.arrondissement === arrondissementChoisi);
 
-        
+        afficherTreemap(projetsAffiches);
+        function mettreAJourTreemap() {
+            const projetsAffiches = arrondissementChoisi === null
+                ? projets
+                : projets.filter(operation => operation.arrondissement === arrondissementChoisi);
+
+            afficherTreemap(projetsAffiches);
+        }
     });
        
         //ici ça permet que si on clique en dehors de notre vue, on peut tout de même
         // déselectionner le choix d'un arrondissement
-        d3.select("body").on("click.deselectionCarte", () => {
+       
+        
+    d3.select("body").on("click.deselectionCarte", () => {
+        if (arrondissementChoisi === null) return;
+
         formes.classed("choisi", false);
         arrondissementChoisi = null;
+        afficherTreemap(projets);
     });
 }
