@@ -1,6 +1,22 @@
 //compter les projets par thématique
+const largeurTreemap = 600;
+const hauteurTreemap = 400;
 
-function afficherTreemap(projets) {
+function afficherTreemap(projets, themeChoisi = "Toutes") {
+
+    //gestion du cas ou il n'y a aucune opération
+    d3.select("#treemap").selectAll(".message-vide").remove();
+    if (projets.length === 0) {
+        d3.select("#treemap")
+            .selectAll("svg")
+            .remove();
+        d3.select("#treemap")
+            .append("p")
+            .attr("class", "message-vide")
+            .text("Aucune opération pour ce choix.");
+        return;
+    }
+
     const projetsParTheme = d3.rollup(
         projets,
         operations => new Set(
@@ -8,55 +24,84 @@ function afficherTreemap(projets) {
             operation => operation.thematique
     );
 
+    //création d'un tableau
     const themes = Array.from(projetsParTheme,
         ([nom, nombre]) => ({nom: nom, nombre: nombre})
     );
 
+    //structure hiérarchique pour le treemap avec taille rectangle proportionnelles au nbres de projets
     const racine = d3.hierarchy({ children: themes })
         .sum(d => d.nombre || 0)
         .sort((a, b) => b.value - a.value);
 
+    //calcul disposition treemap
     d3.treemap()
-        .size([600, 400])
+        .size([largeurTreemap, hauteurTreemap])
         .padding(3)
         (racine);
 
-    //dessine les rectangles de la map
-
-    const svg = d3.select("#treemap").selectAll("svg")
-        .data([null]).join("svg")
-        .attr("viewBox", "0 0 600 400")
-        .style("width", "100%")
-        .style("display", "block");
-    // couleurs des rectengles
-
+    //création svg treemap
+    const svg = d3.select("#treemap")
+               .selectAll("svg")
+               .data([null])
+               .join("svg")
+               .attr("viewBox", `0 0 ${largeurTreemap} ${hauteurTreemap}`)
+               .style("width", "100%")
+               .style("display", "block");
+  
+    //couleurs des rectengles, proportionnelle aux nbres de projets
     const maximum = d3.max(themes, d => d.nombre);
-
     const couleurTheme = d3.scaleLinear()
         .domain([0, maximum / 2, maximum])
         .range(["#C1DADF", "#0C7B93", "#142850"]);
+
+    //rectangle de la thématique choisi en pleine couleur et le reste grisé
+    function opacite(d) {
+        if (themeChoisi === "Toutes" || d.data.nom === themeChoisi) {
+            return 1;
+        }
+        return 0.25;
+    }
     
+    //dessiner les rectangles
     const rectangles = svg.selectAll("rect")
-        .data(racine.leaves(), d => d.data.nom).join("rect")
+        .data(racine.leaves(), d => d.data.nom)
+        .join("rect")
+        .attr("class", "case-treemap")
         .attr("x", d => d.x0)
         .attr("y", d => d.y0)
         .attr("width", d => d.x1 - d.x0)
         .attr("height", d => d.y1 - d.y0)
-        .attr("fill", d => couleurTheme(d.value));
+        .attr("fill", d => couleurTheme(d.value))
+        .attr("opacity", opacite);
 
-    rectangles.selectAll("title").data(d => [d]).join("title")
-        .text(d => d.data.nom + " : " + d.value + " projets");
+    //clic sur un rectangle : choisit la thématique (ou l'annule si déjà choisie)
+    rectangles.on("click", (event, d) => {
+        if (themeChoisi === d.data.nom) {
+            filtreThematique.node().value = "Toutes";
+        } 
+        else {
+            filtreThematique.node().value = d.data.nom;
+        }
+        graphUpdate();
+    });
+
+    //rajout infobulle au survol
+    rectangles.selectAll("title")
+              .data(d => [d])
+              .join("title")
+              .text(d => d.data.nom + " : " + d.value + " projets");
     
-    //ajout le nom et le nbre de projets
+    //ajout le nom et le nbre de projets dans les rectangles
     const textes = svg.selectAll("text.theme")
-        .data(racine.leaves(), d => d.data.nom).join("text")
-        .attr("class", "theme")
-        .attr("x", d => d.x0 + 8)
-        .attr("y", d => d.y0 + 18)
-        .attr("fill", d => d3.lab(couleurTheme(d.value)).l > 60 ? "#142850" : "white")
-        .attr("font-size", 12)
-        .attr("pointer-events", "none");
+                   .data(racine.leaves(), d => d.data.nom).join("text")
+                   .attr("class", "theme")
+                   .attr("x", d => d.x0 + 8)
+                   .attr("y", d => d.y0 + 18)
+                   .attr("fill", d => d3.lab(couleurTheme(d.value)).l > 60 ? "#142850" : "white")
+                   .attr("opacity", opacite);
 
+    //adapter texte rectangle selon la taille, si trop petit, pas affiché
     textes.each(function(d) {
         const texte = d3.select(this);
         const largeur = d.x1 - d.x0;

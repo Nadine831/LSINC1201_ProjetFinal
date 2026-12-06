@@ -69,15 +69,12 @@ let clickOnarrondissement = null; //aucun arrondissement cliqué
         const valeurDateFin = filtreDateFin.node().value;
         const dateFin = convertirDateFiltre(valeurDateFin);
 
-        const operationsFiltrees = allOperations.filter(operation => {
+        //tous les filtres SAUF la thématique : le treemap garde ainsi toutes ses thématiques
+        const operationsSansTheme = allOperations.filter(operation => {
             const arrondissementCorrespond = 
                 clickOnarrondissement === null ||
                 operation.arrondissement === clickOnarrondissement;
 
-            const themeCorrespond = 
-                themeChoisi === "Toutes" ||
-                operation.thematique === themeChoisi;
-            
             const dateOperation = lireDateOperation(operation);
 
             //les opération sans dates sont garder si on peut déterminer une période, sinon on les ignores
@@ -91,11 +88,17 @@ let clickOnarrondissement = null; //aucun arrondissement cliqué
             else {
                 apresDebut = !dateDebut || dateOperation >= dateDebut;
                 avantFin = !dateFin || dateOperation <= dateFin;
-            }   
-            return arrondissementCorrespond && themeCorrespond && apresDebut && avantFin;
+            }
+                
+            return arrondissementCorrespond && apresDebut && avantFin;
         });
 
-        afficherTreemap(operationsFiltrees);
+        //application du filtre thématique pour les autres vues
+        const operationsFiltrees = operationsSansTheme.filter(operation => {
+            return themeChoisi === "Toutes" || operation.thematique === themeChoisi;
+        });
+
+        afficherTreemap(operationsSansTheme, themeChoisi);
         afficherAvancement(operationsFiltrees);
     }
 

@@ -120,6 +120,25 @@ body {
     display: block;
 }
 
+.case-treemap { 
+    cursor: pointer; 
+}
+.case-treemap:hover { 
+    stroke: #142850; 
+    stroke-width: 2; 
+}
+
+.theme { 
+    font-size: 12px; 
+    pointer-events: none; 
+}
+
+.message-vide { 
+    color: #666; 
+    text-align: center; 
+    padding: 40px 0; 
+}
+
 .arrondissement:hover,
 .arrondissement.choisi {
     stroke: white;
@@ -166,6 +185,11 @@ body {
     height: 24px;
     border-radius: 3px;
     background-color: #0C7B93;
+    transition: width 0.4s;
+}
+
+.ligne-avancement.abandonne .barre-avancement { 
+    background-color: #c0392b; 
 }
 
 .pourcentage-avancement {

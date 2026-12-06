@@ -37,6 +37,9 @@ function afficherAvancement(operations) {
         .join("div")
         .attr("class", "ligne-avancement");
 
+    lignes.classed("abandonne", d => d.etape === "Abandonné");
+    lignes.attr("title", d => d.etape + " : " + d.nombre + " opérations");
+
     lignes.selectAll(".texte-avancement")
         .data(d => [d])
         .join("span")
