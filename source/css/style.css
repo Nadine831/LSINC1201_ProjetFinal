@@ -1,13 +1,131 @@
-.arrondissement:hover {
-    stroke: white;
-    stroke-width: 3;
-    filter: drop-shadow(0px 0px 12px rgba(0, 0, 0, 0.6));
-    cursor: pointer;
+* {
+    box-sizing: border-box;
 }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    padding: 20px 30px;
+    margin: 0;
+}
+
+.entete {
+    margin-bottom: 24px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #d9dde3;
+}
+
+.entete h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.sous-titre {
+    margin-top: 8px;
+    color: #5f6b7a;
+    font-size: 1rem;
+}
+
+/* colonne filtres à gauche + visualisations à droite */
+#dashboard {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.filtres {
+    background: white;
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 20px;
+}
+
+.filtres label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.filtres input,
+.filtres select {
+    padding: 7px 9px;
+    border: 1px solid #d0d7de;
+    border-radius: 5px;
+    font-size: 0.95rem;
+}
+
+#réinitialiser_button {
+    margin-top: 4px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #2a6fb0;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#réinitialiser_button:hover {
+    background: #1f568b;
+}
+
+.visualisations {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.carte-treemap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.bloc {
+    background: white;
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    min-width: 0;
+}
+
+.bloc h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.carte,
+.treemap,
+.avancement {
+    width: 100%;
+    overflow: hidden;
+}
+
+#carte svg,
+#treemap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.arrondissement:hover,
 .arrondissement.choisi {
     stroke: white;
     stroke-width: 3;
-    filter: drop-shadow(0px 0px 12px rgba(0, 0, 0, 0.6));
+    filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.6));
+    cursor: pointer;
 }
 
 .numero-arrondissement {
@@ -23,77 +141,49 @@
     pointer-events: none;
 }
 
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    padding: 20px 30px;
-}
-
-h1 {
-    margin-bottom: 5px;
-}
-
-.sous-titre {
-    color: #666;
-    margin-bottom: 20px;
-}
-
-#chiffres {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.chiffre, #carte {
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-    padding: 15px 20px;
-}
-
-#carte {
-    width: fit-content;
-}
-
-.chiffre span {
-    display: block;
-    font-size: 28px;
-    font-weight: bold;
-    color: #2a6fb0;
-}
-
-.chiffre small {
-    color: #666;
-}
-
-
+/* Barres d'avancement */
 .ligne-avancement {
     display: grid;
-    grid-template-columns: 105px minmax(0, 1fr);
+    grid-template-columns: 120px minmax(0, 1fr);
     align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
+    gap: 12px;
+    margin-bottom: 10px;
 }
 
 .texte-avancement {
     text-align: right;
+    font-size: 0.92rem;
 }
 
 .zone-avancement {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 64px;
     align-items: center;
-    padding-right: 62px;
+    gap: 10px;
 }
 
 .barre-avancement {
-    flex-shrink: 0;
     height: 24px;
     border-radius: 3px;
-    background-color:#0C7B93;
+    background-color: #0C7B93;
 }
 
 .pourcentage-avancement {
-    margin-left: 8px;
+    text-align: right;
     white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 1100px) {
+    #dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .filtres {
+        position: static;
+    }
+
+    .carte-treemap {
+        grid-template-columns: 1fr;
+    }
 }

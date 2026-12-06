@@ -8,8 +8,6 @@ function afficherTreemap(projets) {
             operation => operation.thematique
     );
 
-    console.log("Projets par thématique :", projetsParTheme);
-
     const themes = Array.from(projetsParTheme,
         ([nom, nombre]) => ({nom: nom, nombre: nombre})
     );
