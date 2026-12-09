@@ -11,27 +11,26 @@
 <body>
 
     <header class="entete">
-        <img class="icone-paris" src="../images/logo-paris1.jpg" alt="Ville de Paris">
         <h1>Budget participatif de Paris</h1>
         <p class="sous-titre">Tableau de bord d'exploration des opérations du budget participatif parisien</p>
     </header>
 
-   <!-- colonne filtre -->
-<main id="dashboard">
-    <div class="colonne-filtres">
+    <main id="dashboard">
+
+        <!-- colonne filtre -->
         <aside class="filtres">
+
             <label>
                 Date début
                 <input type="date" id="date-debut" value="2015-01-01">
             </label>
 
             <label>
-                Date fin
+                Date fin 
                 <input type="date" id="date-fin" value="2027-04-30">
             </label>
 
-            <label>
-                Thématique
+            <label>Thématique
                 <select id="filtre-thematique">
                     <option>Toutes</option>
                     <option>Cadre de vie</option>
@@ -51,14 +50,8 @@
             <button type="button" id="réinitialiser_button">
                 Tout réinitialiser
             </button>
-        </aside>
 
-        <div class="credits-projet">
-            <p>Réalisé par <strong>Lallia Belbachir et Nadine Benidir</strong></p>
-            <p>Projet de visualisation · LSINC1201 · UCLouvain</p>
-             <img class="logo-uclouvain" src="../images/ucl logo.jpg" alt="UCLouvain">
-        </div>
-    </div>
+        </aside>
 
         <div class="visualisations">
 
@@ -101,7 +94,7 @@
     <script src="js/budget.js"></script>
     <script src="js/filtres.js"></script>
     <script src="js/script.js"></script>
-</main>
+    
 </body>
 
 </html>
