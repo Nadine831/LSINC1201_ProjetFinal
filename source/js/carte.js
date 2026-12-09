@@ -1,7 +1,7 @@
 //création d'une vue innovante: carte interactive de paris et ses arrondissements
 
 const largeurCarte = 500;
-const hauteurCarte = 400;
+const hauteurCarte = 300;
 
 //svg carte + viewbox(redimension proportionnelle)
 const svgCarte = d3.select("#carte")

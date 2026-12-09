@@ -271,3 +271,15 @@ body {
 
 .carre-arrondissement { background-color: #0C7B93; }
 .carre-parisien { background-color: #8FC9D6; }
+
+
+.carte-treemap #carte svg,
+.carte-treemap #treemap svg {
+    max-height: 320px;
+}
+
+#total-avancement,
+#total-projets,
+#total-budget {
+    color: #0C7B93;
+}

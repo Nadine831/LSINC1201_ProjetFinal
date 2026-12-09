@@ -4,6 +4,20 @@ const hauteurTreemap = 400;
 
 function afficherTreemap(projets, themeChoisi = "Toutes") {
 
+    //compte le nombres d'operations par projet
+    const projetsDuTitre = themeChoisi === "Toutes"
+        ? projets
+        : projets.filter(operation => operation.thematique === themeChoisi);
+
+    const totalProjets = new Set(
+        projetsDuTitre.map(operation => operation.id_projet)
+        ).size;
+
+    const motProjet = totalProjets === 1 ? "projet" : "projets";
+
+        d3.select("#total-projets")
+            .text(`(${totalProjets.toLocaleString("fr-BE")} ${motProjet})`);
+    
     //gestion du cas ou il n'y a aucune opération
     d3.select("#treemap").selectAll(".message-vide").remove();
     if (projets.length === 0) {

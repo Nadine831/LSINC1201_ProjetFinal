@@ -20,7 +20,13 @@ function afficherAvancement(operations) {
     
 
     const total = d3.sum(donnees, d => d.nombre);
-    const maximum = d3.max(donnees, d => d.nombre) || 1;
+    
+    //Affiche le nombre des opérations par thématique 
+    const motOperation = total === 1 ? "opération" : "opérations";
+    d3.select("#total-avancement")
+        .text(`(${total} ${motOperation})`);
+    
+        const maximum = d3.max(donnees, d => d.nombre) || 1;
 
     const largeur = d3.scaleLinear()
         .domain([0, maximum])

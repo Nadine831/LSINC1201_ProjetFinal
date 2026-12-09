@@ -59,6 +59,11 @@ function afficherBudget(operations){
         return (valeur/1000000).toLocaleString("fr-BE", {maximumFractionDigits: decimale}) + " M€";
 
     }
+    //Affiche le budget total
+    const totalBudget = d3.sum(directions, direction => direction.total);
+
+        d3.select("#total-budget")
+            .text(`(${enEuro(totalBudget)})`);
 
     //affichage au survol(title) des budgets
     const lignes = d3.select("#budget")
