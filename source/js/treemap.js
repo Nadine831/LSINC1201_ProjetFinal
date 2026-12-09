@@ -63,7 +63,7 @@ function afficherTreemap(projets, themeChoisi = "Toutes") {
                .style("width", "100%")
                .style("display", "block");
   
-    //couleurs des rectengles, proportionnelle aux nbres de projets
+    //couleurs des rectangles, proportionnelle aux nbres de projets
     const maximum = d3.max(themes, d => d.nombre);
     const couleurTheme = d3.scaleLinear()
         .domain([0, maximum / 2, maximum])
