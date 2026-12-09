@@ -283,3 +283,67 @@ body {
 #total-budget {
     color: #0C7B93;
 }
+
+
+.entete h1 {
+    color: #0F5D7B;
+    text-align: center;
+}
+
+.entete .sous-titre {
+    text-align: center;
+    color: #123C60;
+    font-size: 18px;
+}
+
+
+.entete {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr) 130px;
+    align-items: center;
+}
+
+.entete .icone-paris {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 130px;
+    height: auto;
+    margin: 0;
+}
+
+.entete h1,
+.entete .sous-titre {
+    grid-column: 2;
+}
+
+.credits-projet {
+    margin-top: 96px;
+}
+
+
+.carte-treemap #carte svg,
+.carte-treemap #treemap svg {
+    max-height: 260px;
+}
+
+.visualisations {
+    gap: 14px;
+}
+
+.ligne-avancement,
+.ligne-budget {
+    margin-bottom: 5px;
+}
+
+.barre-avancement,
+.piste-budget {
+    height: 16px;
+}
+
+.logo-uclouvain {
+    display: block;
+    width: 100px;
+    max-width: 100%;
+    height: auto;
+    margin: 10px auto;
+}

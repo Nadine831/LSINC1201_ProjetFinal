@@ -1,0 +1,225 @@
+diff --git a/source/css/style.css b/source/css/style.css
+index 01e8f79..955f8f9 100644
+--- a/source/css/style.css
++++ b/source/css/style.css
+@@ -25,40 +25,103 @@
+ 
+ 
+ body {
++    box-sizing: border-box;
++    margin: 0;
++    padding: 12px 18px;
+     font-family: Arial, sans-serif;
+     background: #f4f6f9;
+-    padding: 20px 30px;
+ }
+ 
+ h1 {
+-    margin-bottom: 5px;
++    margin: 0 0 4px;
++    font-size: 26px;
+ }
+ 
+ .sous-titre {
+     color: #666;
+-    margin-bottom: 20px;
++    margin: 0 0 10px;
+ }
+ 
+ #chiffres {
+     display: flex;
+-    gap: 15px;
+-    margin-bottom: 20px;
++    flex-wrap: wrap;
++    gap: 8px;
++    margin-bottom: 10px;
+ }
+ 
+-.chiffre, #carte {
++.chiffre, .bloc {
+     background: white;
+     border-radius: 10px;
+     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+-    padding: 15px 20px;
++    padding: 8px 12px;
+ }
+ 
+-#carte {
+-    width: fit-content;
++#page {
++    display: grid;
++    grid-template-columns: minmax(0, 1fr);
++    gap: 10px;
++}
++
++#maquette {
++    display: contents;
++}
++
++.bloc h2 {
++    font-size: 16px;
++    margin: 0 0 6px;
++}
++
++.barre-filtres {
++    grid-column: 1 / -1;
++    order: -1;
++    display: flex;
++    flex-wrap: wrap;
++    gap: 8px 18px;
++    align-items: center;
++}
++
++.barre {
++    box-sizing: border-box;
++    background: #9cc3e6;
++    padding: 3px 8px;
++    margin-bottom: 4px;
++    min-width: max-content;
++}
++
++#carte svg, #treemap svg {
++    display: block;
++    width: 100%;
++    height: auto;
++}
++
++@media (min-width: 800px) {
++    body {
++        display: flex;
++        flex-direction: column;
++        height: 100dvh;
++        min-height: 600px;
++    }
++
++    #page {
++        flex: 1;
++        display: grid;
++        grid-template-columns: repeat(2, minmax(0, 1fr));
++        grid-template-rows: auto minmax(0, 1fr) auto;
++    }
++
++    .bloc-svg {
++        display: grid;
++        grid-template-rows: auto minmax(0, 1fr);
++    }
++
++    #carte svg, #treemap svg {
++        height: 100%;
++    }
+ }
+ 
+ .chiffre span {
+     display: block;
+-    font-size: 28px;
++    font-size: 22px;
+     font-weight: bold;
+     color: #2a6fb0;
+ }
+@@ -73,7 +136,7 @@ h1 {
+     grid-template-columns: 105px minmax(0, 1fr);
+     align-items: center;
+     gap: 10px;
+-    margin-bottom: 8px;
++    margin-bottom: 4px;
+ }
+ 
+ .texte-avancement {
+@@ -88,7 +151,7 @@ h1 {
+ 
+ .barre-avancement {
+     flex-shrink: 0;
+-    height: 24px;
++    height: 16px;
+     border-radius: 3px;
+     background-color:#0C7B93;
+ }
+diff --git a/source/index.html b/source/index.html
+index 599c01b..40c3740 100644
+--- a/source/index.html
++++ b/source/index.html
+@@ -3,6 +3,7 @@
+ 
+ <head>
+     <meta charset="UTF-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <title>PROJET</title>
+ 
+     <link href="css/style.css" rel="stylesheet">
+@@ -21,24 +22,13 @@
+ 
+     <div id="page">
+ 
+-        <div class="bloc">
++        <div class="bloc bloc-svg">
+             <h2>Opérations par arrondissement</h2>
+             <div id="carte"></div>
+         </div>
+ 
+         <!-- Filtres et graphiques -->
+         <section id="maquette">
+-            <style>
+-                #page { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
+-                #maquette { display: contents; }
+-                .bloc { background: white; border-radius: 10px; padding: 15px 20px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15); }
+-                .bloc h2 { font-size: 16px; margin-top: 0; }
+-                .barre-filtres { grid-column: 1 / -1; order: -1; display: flex; flex-wrap: wrap; gap: 25px; align-items: center; }
+-                .barre { background: #9cc3e6; padding: 3px 8px; margin-bottom: 6px; white-space: nowrap; }
+-                .mosaique { display: flex; flex-wrap: wrap; gap: 3px; }
+-                .case { background: #2a6fb0; color: white; padding: 8px; font-size: 13px; height: 90px; overflow: hidden; }
+-            </style>
+-
+             <div class="bloc barre-filtres">
+                 <label>Du <input type="date" value="2015-01-01"></label>
+                 <label>au <input type="date" value="2027-04-30"></label>
+@@ -61,7 +51,7 @@
+                 <small>(maquette : sans effet)</small>
+             </div>
+ 
+-            <div class="bloc">
++            <div class="bloc bloc-svg">
+                 <h2>Projets par thématique</h2>
+                 <div id="treemap"></div>
+             </div>
+diff --git a/source/js/carte.js b/source/js/carte.js
+index 78444f7..be26495 100644
+--- a/source/js/carte.js
++++ b/source/js/carte.js
+@@ -5,7 +5,8 @@ const hauteurCarte = 400;
+ 
+ let arrondissementChoisi = null; //let: car variable, sert à retenir ce qu'on a cliqué
+ 
+-const svgCarte = d3.select("#carte").append("svg").attr("width", largeurCarte).attr("height", hauteurCarte + 70);
++const svgCarte = d3.select("#carte").append("svg")
++    .attr("viewBox", `0 0 ${largeurCarte} ${hauteurCarte + 55}`);
+ 
+ // dans csv, on a pour chaque arrondissement, des données geo..., 
+ // => faire contours des arrondissement grâce à ses données.
+diff --git a/source/js/treemap.js b/source/js/treemap.js
+index d648e15..b36edb1 100644
+--- a/source/js/treemap.js
++++ b/source/js/treemap.js
+@@ -18,8 +18,11 @@ function afficherTreemap(projets) {
+         .sum(d => d.nombre || 0)
+         .sort((a, b) => b.value - a.value);
+ 
++    const largeurTreemap = 600;
++    const hauteurTreemap = 300;
++
+     d3.treemap()
+-        .size([600, 400])
++        .size([largeurTreemap, hauteurTreemap])
+         .padding(3)
+         (racine);
+ 
+@@ -27,9 +30,7 @@ function afficherTreemap(projets) {
+ 
+     const svg = d3.select("#treemap").selectAll("svg")
+         .data([null]).join("svg")
+-        .attr("viewBox", "0 0 600 400")
+-        .style("width", "100%")
+-        .style("display", "block");
++        .attr("viewBox", `0 0 ${largeurTreemap} ${hauteurTreemap}`);
+     // couleurs des rectengles
+ 
+     const maximum = d3.max(themes, d => d.nombre);
