@@ -85,7 +85,8 @@ body {
     min-width: 0;
 }
 
-.carte-treemap {
+.carte-treemap,
+.avancement-budget {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -108,7 +109,8 @@ body {
 
 .carte,
 .treemap,
-.avancement {
+.avancement 
+.budget {
     width: 100%;
     overflow: hidden;
 }
@@ -207,7 +209,65 @@ body {
         position: static;
     }
 
-    .carte-treemap {
+    .carte-treemap,
+    .avancement-budget {
         grid-template-columns: 1fr;
     }
 }
+/* zone budget */
+.ligne-budget {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.texte-budget {
+    text-align: right;
+    font-size: 0.85rem;
+}
+
+.zone-budget {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 80px;
+    align-items: center;
+    gap: 10px;
+}
+
+.piste-budget {
+    display: flex;
+    height: 24px;
+}
+
+.barre-budget-arrondissement {
+    background-color: #0C7B93;
+    transition: width 0.4s;
+}
+
+.barre-budget-parisien {
+    background-color: #8FC9D6;
+    transition: width 0.4s;
+}
+
+.montant-budget {
+    text-align: right;
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+.legende-budget {
+    font-size: 0.85rem;
+    color: #5f6b7a;
+    margin: 12px 0 0 0;
+}
+
+.carre {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 8px;
+}
+
+.carre-arrondissement { background-color: #0C7B93; }
+.carre-parisien { background-color: #8FC9D6; }

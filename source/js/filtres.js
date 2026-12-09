@@ -100,6 +100,7 @@ let clickOnarrondissement = null; //aucun arrondissement cliqué
 
         afficherTreemap(operationsSansTheme, themeChoisi);
         afficherAvancement(operationsFiltrees);
+        afficherBudget(operationsFiltrees);
     }
 
     function initialiserFiltres(){
